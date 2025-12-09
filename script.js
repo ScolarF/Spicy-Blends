@@ -147,6 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
             selectedWeight = null;
             weightBtns.forEach(btn => btn.classList.remove('selected'));
             if (customWeightInput) customWeightInput.value = '';
+            if (customPriceInput) customPriceInput.value = '';
 
             // Clear custom weight price display
             const customWeightPriceEl = document.getElementById('custom-weight-price');
@@ -408,30 +409,58 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    const customPriceInput = document.getElementById('custom-price-input');
+
+    // Helper to update price input from weight
+    function updatePriceFromWeight(weight) {
+        if (weight && weight > 0 && selectedBasePrice && selectedBaseWeight) {
+            const price = Math.round((selectedBasePrice / selectedBaseWeight) * weight);
+            if (customPriceInput) customPriceInput.value = price;
+            // Keep the text display for backward compatibility or remove it if preferred
+            const customWeightPriceEl = document.getElementById('custom-weight-price');
+            if (customWeightPriceEl) {
+                const formattedPrice = price.toLocaleString() + ' L.L.';
+                customWeightPriceEl.textContent = formattedPrice;
+            }
+        } else {
+            if (customPriceInput) customPriceInput.value = '';
+            const customWeightPriceEl = document.getElementById('custom-weight-price');
+            if (customWeightPriceEl) customWeightPriceEl.textContent = '';
+        }
+    }
+
+    // Helper to update weight input from price
+    function updateWeightFromPrice(price) {
+        if (price && price > 0 && selectedBasePrice && selectedBaseWeight) {
+            const weight = Math.round((price / selectedBasePrice) * selectedBaseWeight);
+            if (customWeightInput) customWeightInput.value = weight;
+            selectedWeight = weight;
+            // Update text display
+            const customWeightPriceEl = document.getElementById('custom-weight-price');
+            if (customWeightPriceEl) {
+                const formattedPrice = parseInt(price).toLocaleString() + ' L.L.';
+                customWeightPriceEl.textContent = formattedPrice;
+            }
+        } else {
+            if (customWeightInput) customWeightInput.value = '';
+            selectedWeight = null;
+            const customWeightPriceEl = document.getElementById('custom-weight-price');
+            if (customWeightPriceEl) customWeightPriceEl.textContent = '';
+        }
+    }
+
     if (customWeightInput) {
         customWeightInput.addEventListener('input', function () {
-            if (this.value) {
-                weightBtns.forEach(b => b.classList.remove('selected'));
-                selectedWeight = this.value;
+            weightBtns.forEach(b => b.classList.remove('selected'));
+            selectedWeight = this.value;
+            updatePriceFromWeight(this.value);
+        });
+    }
 
-                // Calculate and display price for custom weight
-                const customWeight = parseInt(this.value);
-                const customWeightPriceEl = document.getElementById('custom-weight-price');
-
-                if (customWeight && customWeight > 0 && selectedBasePrice && selectedBaseWeight) {
-                    const price = Math.round((selectedBasePrice / selectedBaseWeight) * customWeight);
-                    const formattedPrice = price.toLocaleString() + ' L.L.';
-                    customWeightPriceEl.textContent = formattedPrice;
-                } else {
-                    customWeightPriceEl.textContent = '';
-                }
-            } else {
-                // Clear the price display when input is empty
-                const customWeightPriceEl = document.getElementById('custom-weight-price');
-                if (customWeightPriceEl) {
-                    customWeightPriceEl.textContent = '';
-                }
-            }
+    if (customPriceInput) {
+        customPriceInput.addEventListener('input', function () {
+            weightBtns.forEach(b => b.classList.remove('selected'));
+            updateWeightFromPrice(this.value);
         });
     }
 

@@ -127,11 +127,14 @@
                 <button class="weight-btn" data-weight="1000">1kg</button>
             </div>
             <div class="custom-weight">
-                <input type="number" id="custom-weight-input" placeholder="وزن مخصص (غرام)" min="1">
-                <div id="custom-weight-price"
-                    style="text-align: center; margin-top: 10px; color: var(--color-gold); font-size: 1.1rem; font-weight: bold; min-height: 24px;">
+                <div class="input-group">
+                    <input type="number" id="custom-weight-input" placeholder="الوزن (غرام)" min="1">
+                </div>
+                <div class="input-group">
+                    <input type="number" id="custom-price-input" placeholder="السعر (L.L)" min="1000">
                 </div>
             </div>
+            <div id="custom-weight-price" style="display: none;"></div>
             <button id="add-to-cart-btn" class="action-btn">أضف إلى السلة</button>
         </div>
     </div>
